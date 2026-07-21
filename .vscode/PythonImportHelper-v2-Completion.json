@@ -1,0 +1,518 @@
+[
+    {
+        "label": "pandas",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "pandas",
+        "description": "pandas",
+        "detail": "pandas",
+        "documentation": {}
+    },
+    {
+        "label": "streamlit",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "streamlit",
+        "description": "streamlit",
+        "detail": "streamlit",
+        "documentation": {}
+    },
+    {
+        "label": "plotly.express",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "plotly.express",
+        "description": "plotly.express",
+        "detail": "plotly.express",
+        "documentation": {}
+    },
+    {
+        "label": "ollama",
+        "kind": 6,
+        "isExtraImport": true,
+        "importPath": "ollama",
+        "description": "ollama",
+        "detail": "ollama",
+        "documentation": {}
+    },
+    {
+        "label": "highest_revenue",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "lowest_revenue",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "average_revenue",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "highest_inventory",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "average_discount",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "best_region",
+        "importPath": "analysis",
+        "description": "analysis",
+        "isExtraImport": true,
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "highest_revenue",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def highest_revenue(df):\n    result = (\n        df.groupby(\"Category\")[\"Revenue\"]\n        .sum()\n        .sort_values(ascending=False)\n        .reset_index()\n    )\n    return result.iloc[0]\ndef lowest_revenue(df):\n    result = (",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "lowest_revenue",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def lowest_revenue(df):\n    result = (\n        df.groupby(\"Category\")[\"Revenue\"]\n        .sum()\n        .sort_values()\n        .reset_index()\n    )\n    return result.iloc[0]\ndef average_revenue(df):\n    return df[\"Revenue\"].mean()",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "average_revenue",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def average_revenue(df):\n    return df[\"Revenue\"].mean()\ndef highest_inventory(df):\n    result = (\n        df.groupby(\"Category\")[\"Inventory Level\"]\n        .mean()\n        .sort_values(ascending=False)\n        .reset_index()\n    )\n    return result.iloc[0]",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "highest_inventory",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def highest_inventory(df):\n    result = (\n        df.groupby(\"Category\")[\"Inventory Level\"]\n        .mean()\n        .sort_values(ascending=False)\n        .reset_index()\n    )\n    return result.iloc[0]\ndef average_discount(df):\n    return df[\"Discount\"].mean()",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "average_discount",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def average_discount(df):\n    return df[\"Discount\"].mean()\ndef best_region(df):\n    result = (\n        df.groupby(\"Region\")[\"Revenue\"]\n        .sum()\n        .sort_values(ascending=False)\n        .reset_index()\n    )\n    return result.iloc[0]",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "best_region",
+        "kind": 2,
+        "importPath": "analysis",
+        "description": "analysis",
+        "peekOfCode": "def best_region(df):\n    result = (\n        df.groupby(\"Region\")[\"Revenue\"]\n        .sum()\n        .sort_values(ascending=False)\n        .reset_index()\n    )\n    return result.iloc[0]",
+        "detail": "analysis",
+        "documentation": {}
+    },
+    {
+        "label": "uploaded_file",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "uploaded_file = st.file_uploader(\n    \"Upload CSV File\",\n    type=[\"csv\"]\n)\nif uploaded_file is not None:\n    df = pd.read_csv(uploaded_file)\n    df.columns = df.columns.str.strip()\n    df[\"Revenue\"] = df[\"Price\"] * df[\"Units Sold\"]\n    df[\"Date\"] = pd.to_datetime(\n    df[\"Date\"],",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "category_revenue",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "category_revenue = (\n    df.groupby(\"Category\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n    .sort_values(by=\"Revenue\", ascending=False)\n)\nfig1 = px.bar(\n    category_revenue,\n    x=\"Category\",\n    y=\"Revenue\",",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fig1",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "fig1 = px.bar(\n    category_revenue,\n    x=\"Category\",\n    y=\"Revenue\",\n    color=\"Category\",\n    text_auto=\".2s\",\n    title=\"Revenue Generated by Each Category\"\n)\nst.plotly_chart(fig1, use_container_width=True)\n# =====================================================",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "region_revenue",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "region_revenue = (\n    df.groupby(\"Region\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n)\nfig2 = px.pie(\n    region_revenue,\n    names=\"Region\",\n    values=\"Revenue\",\n    hole=0.45,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fig2",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "fig2 = px.pie(\n    region_revenue,\n    names=\"Region\",\n    values=\"Revenue\",\n    hole=0.45,\n    title=\"Revenue Contribution by Region\"\n)\nst.plotly_chart(fig2, use_container_width=True)\n# =====================================================\n# CHART 3 : Units Sold by Category",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "category_units",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "category_units = (\n    df.groupby(\"Category\")[\"Units Sold\"]\n    .sum()\n    .reset_index()\n    .sort_values(by=\"Units Sold\", ascending=False)\n)\nfig3 = px.bar(\n    category_units,\n    x=\"Category\",\n    y=\"Units Sold\",",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fig3",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "fig3 = px.bar(\n    category_units,\n    x=\"Category\",\n    y=\"Units Sold\",\n    color=\"Category\",\n    text_auto=True,\n    title=\"Units Sold by Category\"\n)\nst.plotly_chart(fig3, use_container_width=True)\n# =====================================================",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "monthly_revenue",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "monthly_revenue = (\n    df.groupby(\"Month\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n)\nfig4 = px.line(\n    monthly_revenue,\n    x=\"Month\",\n    y=\"Revenue\",\n    markers=True,",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "fig4",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "fig4 = px.line(\n    monthly_revenue,\n    x=\"Month\",\n    y=\"Revenue\",\n    markers=True,\n    title=\"Monthly Revenue Trend\"\n)\nst.plotly_chart(fig4, use_container_width=True)\n# =====================================================\n# AI DATASET CONTEXT",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "highest_category",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "highest_category = category_revenue.iloc[0]\nlowest_category = category_revenue.iloc[-1]\nhighest_region = region_revenue.sort_values(\n    by=\"Revenue\",\n    ascending=False\n).iloc[0]\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Information\nTotal Rows : {df.shape[0]}",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "lowest_category",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "lowest_category = category_revenue.iloc[-1]\nhighest_region = region_revenue.sort_values(\n    by=\"Revenue\",\n    ascending=False\n).iloc[0]\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Information\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "highest_region",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "highest_region = region_revenue.sort_values(\n    by=\"Revenue\",\n    ascending=False\n).iloc[0]\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Information\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}\nAverage Revenue : ₹{df['Revenue'].mean():,.2f}",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "highest_units",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "highest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Information\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}\nAverage Revenue : ₹{df['Revenue'].mean():,.2f}\nHighest Revenue Category :\n{highest_category['Category']}\nRevenue :\n₹{highest_category['Revenue']:,.2f}",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "dataset_context",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "dataset_context = f\"\"\"\nDataset Information\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}\nAverage Revenue : ₹{df['Revenue'].mean():,.2f}\nHighest Revenue Category :\n{highest_category['Category']}\nRevenue :\n₹{highest_category['Revenue']:,.2f}\nLowest Revenue Category :",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "response",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "response = ollama.chat(\n    model=\"llama3\",\n    messages=[\n        {\n            \"role\": \"system\",\n            \"content\": \"\"\"\nYou are a Senior Business Data Analyst.\nAnalyze the business performance.\nMention:\n1. Highest Revenue Category",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "user_question",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "user_question = st.text_input(\n    \"Ask any business question...\"\n)\nask = st.button(\"🚀 Ask AI\")\nif ask and user_question != \"\":\n    question = user_question.lower()\n    # ============================================\n# HIGHEST REVENUE INTENT\n# ============================================\nif \"highest revenue\" in question:",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "ask",
+        "kind": 5,
+        "importPath": "app",
+        "description": "app",
+        "peekOfCode": "ask = st.button(\"🚀 Ask AI\")\nif ask and user_question != \"\":\n    question = user_question.lower()\n    # ============================================\n# HIGHEST REVENUE INTENT\n# ============================================\nif \"highest revenue\" in question:\n    highest = (\n        df.groupby(\"Category\")[\"Revenue\"]\n        .sum()",
+        "detail": "app",
+        "documentation": {}
+    },
+    {
+        "label": "uploaded_file",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "uploaded_file = st.file_uploader(\n    \"📂 Upload CSV File\",\n    type=[\"csv\"]\n)\n# ==========================================\n# DATASET PREVIEW\n# ==========================================\n# ==========================================\n# DATASET\n# ==========================================",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "total_revenue",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "total_revenue = df[\"Revenue\"].sum()\naverage_revenue = df[\"Revenue\"].mean()\ntotal_units = df[\"Units Sold\"].sum()\naverage_inventory = df[\"Inventory Level\"].mean()\ncol5, col6, col7, col8 = st.columns(4)\nwith col5:\n    st.metric(\n        \"💰 Total Revenue\",\n        f\"₹ {total_revenue:,.2f}\"\n    )",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "average_revenue",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "average_revenue = df[\"Revenue\"].mean()\ntotal_units = df[\"Units Sold\"].sum()\naverage_inventory = df[\"Inventory Level\"].mean()\ncol5, col6, col7, col8 = st.columns(4)\nwith col5:\n    st.metric(\n        \"💰 Total Revenue\",\n        f\"₹ {total_revenue:,.2f}\"\n    )\nwith col6:",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "total_units",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "total_units = df[\"Units Sold\"].sum()\naverage_inventory = df[\"Inventory Level\"].mean()\ncol5, col6, col7, col8 = st.columns(4)\nwith col5:\n    st.metric(\n        \"💰 Total Revenue\",\n        f\"₹ {total_revenue:,.2f}\"\n    )\nwith col6:\n    st.metric(",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "average_inventory",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "average_inventory = df[\"Inventory Level\"].mean()\ncol5, col6, col7, col8 = st.columns(4)\nwith col5:\n    st.metric(\n        \"💰 Total Revenue\",\n        f\"₹ {total_revenue:,.2f}\"\n    )\nwith col6:\n    st.metric(\n        \"📈 Average Revenue\",",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "category_revenue",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "category_revenue = (\n    df.groupby(\"Category\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n    .sort_values(by=\"Revenue\", ascending=False)\n)\nfig1 = px.bar(\n    category_revenue,\n    x=\"Category\",\n    y=\"Revenue\",",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "fig1",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "fig1 = px.bar(\n    category_revenue,\n    x=\"Category\",\n    y=\"Revenue\",\n    color=\"Category\",\n    text_auto=\".2s\",\n    title=\"Revenue by Category\"\n)\nst.plotly_chart(fig1, use_container_width=True)\n# ==========================================",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "region_revenue",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "region_revenue = (\n    df.groupby(\"Region\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n)\nfig2 = px.pie(\n    region_revenue,\n    names=\"Region\",\n    values=\"Revenue\",\n    hole=0.45,",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "fig2",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "fig2 = px.pie(\n    region_revenue,\n    names=\"Region\",\n    values=\"Revenue\",\n    hole=0.45,\n    title=\"Revenue Contribution by Region\"\n)\nst.plotly_chart(fig2, use_container_width=True)\n# ==========================================\n# CHART 3 : Units Sold by Category",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "category_units",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "category_units = (\n    df.groupby(\"Category\")[\"Units Sold\"]\n    .sum()\n    .reset_index()\n    .sort_values(by=\"Units Sold\", ascending=False)\n)\nfig3 = px.bar(\n    category_units,\n    x=\"Category\",\n    y=\"Units Sold\",",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "fig3",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "fig3 = px.bar(\n    category_units,\n    x=\"Category\",\n    y=\"Units Sold\",\n    color=\"Category\",\n    text_auto=True,\n    title=\"Units Sold by Category\"\n)\nst.plotly_chart(fig3, use_container_width=True)\n# ==========================================",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "df[\"Date\"]",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "df[\"Date\"] = pd.to_datetime(\n    df[\"Date\"],\n    format=\"%d-%m-%Y\"\n)\n# Month column banao\ndf[\"Month\"] = df[\"Date\"].dt.strftime(\"%Y-%m\")\nst.subheader(\"📈 Monthly Revenue Trend\")\nmonthly_revenue = (\n    df.groupby(\"Month\")[\"Revenue\"]\n    .sum()",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "df[\"Month\"]",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "df[\"Month\"] = df[\"Date\"].dt.strftime(\"%Y-%m\")\nst.subheader(\"📈 Monthly Revenue Trend\")\nmonthly_revenue = (\n    df.groupby(\"Month\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n)\nfig4 = px.line(\n    monthly_revenue,\n    x=\"Month\",",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "monthly_revenue",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "monthly_revenue = (\n    df.groupby(\"Month\")[\"Revenue\"]\n    .sum()\n    .reset_index()\n)\nfig4 = px.line(\n    monthly_revenue,\n    x=\"Month\",\n    y=\"Revenue\",\n    markers=True,",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "fig4",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "fig4 = px.line(\n    monthly_revenue,\n    x=\"Month\",\n    y=\"Revenue\",\n    markers=True,\n    title=\"Monthly Revenue Trend\"\n)\nst.plotly_chart(fig4, use_container_width=True)\n# ==========================================\n# AI DATASET CONTEXT",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "highest_category",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "highest_category = category_revenue.iloc[0]\nlowest_category = category_revenue.iloc[-1]\nhighest_region = (\n    region_revenue\n    .sort_values(by=\"Revenue\", ascending=False)\n    .iloc[0]\n)\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Summary",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "lowest_category",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "lowest_category = category_revenue.iloc[-1]\nhighest_region = (\n    region_revenue\n    .sort_values(by=\"Revenue\", ascending=False)\n    .iloc[0]\n)\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Summary\nTotal Rows : {df.shape[0]}",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "highest_region",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "highest_region = (\n    region_revenue\n    .sort_values(by=\"Revenue\", ascending=False)\n    .iloc[0]\n)\nhighest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Summary\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "highest_units",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "highest_units = category_units.iloc[0]\ndataset_context = f\"\"\"\nDataset Summary\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}\nAverage Revenue : ₹{df['Revenue'].mean():,.2f}\nHighest Revenue Category :\n{highest_category['Category']}\nRevenue :\n₹{highest_category['Revenue']:,.2f}",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "dataset_context",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "dataset_context = f\"\"\"\nDataset Summary\nTotal Rows : {df.shape[0]}\nTotal Revenue : ₹{df['Revenue'].sum():,.2f}\nAverage Revenue : ₹{df['Revenue'].mean():,.2f}\nHighest Revenue Category :\n{highest_category['Category']}\nRevenue :\n₹{highest_category['Revenue']:,.2f}\nLowest Revenue Category :",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "response",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "response = ollama.chat(\n    model=\"llama3\",\n    messages=[\n        {\n            \"role\":\"system\",\n            \"content\":\"\"\"\nYou are a Senior Business Data Analyst.\nAnalyze the dataset summary.\nMention:\n1. Highest Revenue Category",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "user_question",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "user_question = st.text_input(\n    \"Ask any business question...\"\n)\nask = st.button(\"🚀 Ask AI\")\nif ask and user_question != \"\":\n    prompt = f\"\"\"\nYou are a Senior Business Data Analyst.\nYou ONLY answer using the dataset summary below.\nDataset Summary\n{dataset_context}",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "ask",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "ask = st.button(\"🚀 Ask AI\")\nif ask and user_question != \"\":\n    prompt = f\"\"\"\nYou are a Senior Business Data Analyst.\nYou ONLY answer using the dataset summary below.\nDataset Summary\n{dataset_context}\nUser Question:\n{user_question}\nRules:",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "smart_question",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "smart_question = st.text_input(\n    \"Ask Business Questions (Highest Revenue, Best Region, Average Revenue...)\"\n)\nsmart_button = st.button(\"⚡ Smart AI Analysis\")\nif smart_button and smart_question != \"\":\n    q = smart_question.lower()\n    result = \"\"\n    if \"highest revenue\" in q:\n        data = highest_revenue(df)\n        result = f\"\"\"",
+        "detail": "apps",
+        "documentation": {}
+    },
+    {
+        "label": "smart_button",
+        "kind": 5,
+        "importPath": "apps",
+        "description": "apps",
+        "peekOfCode": "smart_button = st.button(\"⚡ Smart AI Analysis\")\nif smart_button and smart_question != \"\":\n    q = smart_question.lower()\n    result = \"\"\n    if \"highest revenue\" in q:\n        data = highest_revenue(df)\n        result = f\"\"\"\nHighest Revenue Category\nCategory : {data['Category']}\nRevenue : ₹{data['Revenue']:,.2f}",
+        "detail": "apps",
+        "documentation": {}
+    }
+]
